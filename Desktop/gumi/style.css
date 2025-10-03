@@ -1,0 +1,263 @@
+/* ===== 基本設定とフォント ===== */
+:root {
+    --main-color: #ff6f61; /* ハロウィンオレンジ */
+    --accent-color: #a020f0; /* 紫 */
+    --dark-bg: #121212; /* 背景の黒 */
+    --text-color: #f0e6ff; /* テキストの白っぽい色 */
+    --font-title: 'Creepster', cursive; /* ハロウィン風フォント */
+    --font-body: 'M PLUS Rounded 1c', sans-serif; /* 日本語用の丸ゴシック */
+}
+
+body {
+    font-family: var(--font-body);
+    margin: 0;
+    color: var(--text-color);
+    background-color: var(--dark-bg);
+}
+
+.wrapper {
+    max-width: 1100px;
+    margin: 100px auto;
+    padding: 0 4%;
+}
+
+h2 {
+    font-family: var(--font-title);
+    text-align: center;
+    font-size: 4rem;
+    letter-spacing: 3px;
+    color: var(--main-color);
+    text-shadow: 2px 2px 10px rgba(255, 111, 97, 0.5);
+    margin-bottom: 60px;
+}
+
+/* ===== 1. ヘッダー ===== */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    background: linear-gradient(rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 1)), url('gumi/img/header_bg.jpg') center/cover no-repeat;
+    /* ↑ header_bg.jpgという背景用の画像を用意してください */
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-content {
+    animation: fadeIn 3s ease-in-out forwards;
+}
+
+.main-title {
+    font-family: var(--font-title);
+    font-size: 7rem;
+    margin: 0;
+    color: var(--main-color);
+    text-shadow: 0 0 10px var(--main-color), 0 0 20px var(--main-color), 0 0 40px #000;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+.scroll-down span {
+    display: block;
+    animation: bounce 2s infinite;
+}
+
+/* ===== 2. ギャラリー ===== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.gallery-item {
+    background-color: #1e1e1e;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-10px);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.item-caption {
+    padding: 20px;
+}
+
+.item-caption h3 {
+    margin-top: 0;
+    color: var(--main-color);
+    font-size: 1.5rem;
+}
+
+/* ===== 3. 新着情報 ===== */
+.news-list {
+    list-style: none;
+    padding: 0;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.news-list li {
+    display: flex;
+    padding: 20px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.news-list time {
+    margin-right: 20px;
+    color: var(--main-color);
+    font-weight: bold;
+}
+
+/* ===== 4. 店舗情報（コンセプト） ===== */
+.about-content {
+    text-align: center;
+    line-height: 2;
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 30px;
+    border: 2px dashed var(--accent-color);
+    border-radius: 10px;
+}
+
+/* ===== 5. フッター ===== */
+.footer {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #000;
+    margin-top: 100px;
+}
+
+.sns-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.sns-links a:hover {
+    color: var(--main-color);
+}
+
+.footer p {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* ===== アニメーション ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* ===== レスポンシブ対応 ===== */
+@media (max-width: 768px) {
+    h2 { font-size: 2.5rem; }
+    .main-title { font-size: 4rem; }
+    .subtitle { font-size: 1rem; }
+    .news-list li { flex-direction: column; }
+    .news-list time { margin-bottom: 5px; }
+}
+/* ===== NEW: グミの作り方 ===== */
+.making-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 50px;
+}
+
+.making-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(160, 32, 240, 0.3);
+}
+
+.step-image {
+    width: 100%;
+}
+
+.step-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.step-content {
+    padding: 30px;
+}
+
+.step-content h3 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--accent-color); /* 紫 */
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.step-content p {
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+/* PC表示用のスタイル（画面幅が768px以上の場合） */
+@media (min-width: 768px) {
+    .making-step {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    .step-image {
+        width: 45%;
+        flex-shrink: 0;
+    }
+
+    .step-image img {
+        height: 100%;
+    }
+
+    .step-content {
+        width: 55%;
+    }
+
+    /* 偶数番目のステップは画像とテキストを反転させる */
+    .making-step:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+}
